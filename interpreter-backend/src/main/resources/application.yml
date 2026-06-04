@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+# ── 讯飞 ASR 配置 ────────────────────────────────────────────
+iflytek:
+  app-id: 78c22f46
+  api-key: 3c427f2e1043f0c8d78e3ff66ec8f033
+  api-secret: ZmI3NzA3MGQ1MTI3NzhjOWIxM2I0NmU5
+  # 讯飞实时语音识别 WebSocket 地址
+  ws-url: wss://iat-api.xfyun.cn/v2/iat
+
+# ── 百度翻译 API 配置（大模型文本翻译）──────────────────────
+baidu:
+  translate:
+    app-id: 20260603002625053
+    # 大模型翻译里这里填 API_KEY（用作 Authorization: Bearer ...）
+    secret-key: RYVk_d8fpc62kri7ct458c7s0
+    # 大模型文本翻译端点（POST + JSON body）
+    url: https://fanyi-api.baidu.com/ait/api/aiTextTranslate
+
+# ── DashScope (通义千问) 配置 ────────────────────────────────
+# 用 OpenAI 兼容端点，最省事。
+# API Key 通过环境变量 DASHSCOPE_API_KEY 注入，避免写入文件。
+dashscope:
+  #api-key: ${DASHSCOPE_API_KEY:}
+  api-key: sk-a8aec98272684b899893ba5cdace90ed
+  base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  # 开发期可用 qwen-turbo 省钱，生产切 qwen-plus
+  model: qwen-plus
+  # 单次请求 LLM 超时（秒）
+  timeout-seconds: 30
+
+
+# ── 口语陪练配置 ─────────────────────────────────────────────
+practice:
+  # 上下文携带最近多少轮对话（一轮 = user + assistant）
+  history-turns: 6
+
+# ── 日志 ─────────────────────────────────────────────────────
+logging:
+  level:
+    com.interpreter: DEBUG
+    okhttp3: INFO

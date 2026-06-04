@@ -1,0 +1,8 @@
+com/interpreter/practice/PracticeSession.class
+com/interpreter/llm/PracticePromptBuilder.class
+com/interpreter/llm/ChatLlmService.class
+com/interpreter/websocket/PracticeWsHandler.class
+com/interpreter/llm/ChatTurn.class
+com/interpreter/llm/PracticeFeedback.class
+com/interpreter/llm/DashScopeChatService.class
+com/interpreter/config/DashScopeConfig.class
